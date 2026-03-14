@@ -1,0 +1,14 @@
+# Entornos virtuales
+venv/
+env/
+
+# Archivos compilados y temporales
+__pycache__/
+*.pyc
+
+# Bases de datos y respaldos (¡Proteger datos del cliente!)
+db.sqlite3
+*.backup
+
+# Variables de entorno
+.env

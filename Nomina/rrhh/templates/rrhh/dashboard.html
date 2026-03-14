@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <title>ACSA - Resumen de Nóminas</title>
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-dark bg-primary mb-4 shadow">
+        <div class="container">
+            <span class="navbar-brand mb-0 h1">Sistema de Nómina ACSA</span>
+            <a href="/admin" class="btn btn-outline-light btn-sm">Ir al Administrador</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <div class="card text-white bg-success shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Empleados Activos</h5>
+                        <p class="card-text fs-2 fw-bold">{{ total_empleados }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card text-white bg-info shadow-sm">
+                    <div class="card-body">
+                        <h5 class="card-title">Gasto Histórico (Neto)</h5>
+                        <p class="card-text fs-2 fw-bold">C$ {{ total_nomina|floatformat:2 }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow border-0">
+            <div class="card-header bg-white d-flex justify-content-between align-items-center py-3">
+                <h5 class="mb-0 fw-bold text-secondary">Historial de Quincenas Registradas</h5>
+                <a href="{% url 'exportar_excel' %}" class="btn btn-success btn-sm">Descargar Reporte Excel</a>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Periodo / Nómina</th>
+                                <th>Empleados Pagados</th>
+                                <th>Fecha Registro</th>
+                                <th>Monto Total Quincena</th>
+                                <th class="text-center">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for periodo in ultimos_periodos %}
+                            <tr>
+                                <td class="fw-bold">{{ periodo }}</td>
+                                <td>{{ periodo.cantidad_empleados }} personas</td>
+                                <td>{{ periodo.fecha_creacion|date:"d/m/Y" }}</td>
+                                <td class="text-primary fw-bold">C$ {{ periodo.total_quincena|floatformat:2 }}</td>
+                                <td class="text-center">
+                                    <a href="/admin/rrhh/periodonomina/{{ periodo.id }}/change/" class="btn btn-sm btn-outline-primary">
+                                        Ver Detalles / Editar
+                                    </a>
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="5" class="text-center text-muted">No se han generado nóminas todavía.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

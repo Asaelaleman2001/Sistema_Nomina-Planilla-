@@ -1,0 +1,134 @@
+<html>
+<head>
+    <style>
+        @page { size: letter; margin: 0.5cm; } 
+        body { 
+            font-family: Helvetica, Arial, sans-serif; 
+            font-size: 11px; 
+            color: #333; 
+            margin: 0; 
+            padding: 0;
+            width: 100%;
+        }
+        
+        .recibo-box { padding: 5px 0; width: 100%; } 
+        
+        .divisor { 
+            border-bottom: 1px dashed #000; 
+            margin: 8px 0; 
+            text-align: center; 
+            color: #888; 
+            font-size: 10px; 
+        }
+
+        .header { 
+            text-align: center; 
+            border-bottom: 2px solid #333; 
+            margin-bottom: 8px; 
+            padding-bottom: 3px; 
+        }
+        .header h1 { font-size: 15px; margin: 0; text-transform: uppercase; }
+        
+        .contenedor-full { width: 100%; }
+
+        .datos { margin-bottom: 8px; line-height: 1.2; font-size: 11px; }
+        
+        .tabla { width: 100%; border-collapse: collapse; margin-bottom: 8px; }
+        
+        .tabla th, .tabla td { 
+            border: 1px solid #ccc; 
+            padding: 4px 6px;
+            text-align: left;
+            line-height: 1.1; 
+        }
+        
+        .text-right { text-align: right; }
+        
+        .total { 
+            font-weight: bold; 
+            background-color: #f2f2f2; 
+            font-size: 11px;
+        }
+        
+        .seccion-firma { 
+            margin-top: 45px;
+            text-align: center; 
+        }
+        .negrita { font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    {% for copia in "12" %}
+    <div class="recibo-box">
+        <div class="header">
+            <h1>AMBIENTE CLIMATIZADO, S.A. (ACSA)</h1>
+            <p style="margin:2px;">RECIBO OFICIAL DE PAGO - {% if forloop.first %}ORIGINAL{% else %}COPIA{% endif %}</p>
+        </div>
+
+        <div class="contenedor-full">
+            <div class="datos">
+                <span class="negrita">Empleado:</span> {{ pago.empleado.nombres }} {{ pago.empleado.apellidos }}<br>
+                <span class="negrita">Cédula:</span> {{ pago.empleado.cedula }} | <span class="negrita">Periodo:</span> {{ pago.periodo }}
+            </div>
+
+            <table class="tabla">
+                <thead>
+                    <tr style="background-color: #eee;">
+                        <th style="width: 70%;">Concepto de Pago / Deducción</th>
+                        <th class="text-right" style="width: 30%;">Monto (C$)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Ingreso Bruto ({{ pago.dias_trabajados|floatformat:0 }} días laborados)</td>
+                        <td class="text-right">{{ pago.ingresos_brutos|floatformat:2 }}</td>
+                    </tr>
+                    
+                    {% if pago.depreciacion_y_extras > 0 %}
+                    <tr>
+                        <td>(+) Depreciación / Extras</td>
+                        <td class="text-right">{{ pago.depreciacion_y_extras|floatformat:2 }}</td>
+                    </tr>
+                    {% endif %}
+                    
+                    <tr>
+                        <td>(-) INSS Laboral (7%)</td>
+                        <td class="text-right">{{ pago.inss_laboral|floatformat:2 }}</td>
+                    </tr>
+                    <tr>
+                        <td>(-) Retención IR (DGI)</td>
+                        <td class="text-right">{{ pago.ir_retenido|floatformat:2 }}</td>
+                    </tr>
+                    
+                    {% if pago.otras_deducciones > 0 %}
+                    <tr>
+                        <td>
+                            (-) Otras Deducciones ({{ tipo_deuda }})
+                        </td>
+                        <td class="text-right">{{ pago.otras_deducciones|floatformat:2 }}</td>
+                    </tr>
+                    {% endif %}
+
+                    <tr class="total">
+                        <td class="text-right">TOTAL NETO A RECIBIR:</td>
+                        <td class="text-right">C$ {{ pago.neto_a_recibir|floatformat:2 }}</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="seccion-firma">
+                <br>
+                __________________________________________<br>
+                Firma del Empleado 
+            </div>
+        </div>
+    </div>
+
+    {% if forloop.first %}
+    <div class="divisor">✂ - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - ✂</div>
+    {% endif %}
+    {% endfor %}
+
+</body>
+</html>

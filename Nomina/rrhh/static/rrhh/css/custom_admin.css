@@ -1,0 +1,75 @@
+/* 1. COMPRIMIR COLUMNA DERECHA */
+.col-lg-3.col-12 { flex: 0 0 14% !important; max-width: 14% !important; }
+.col-lg-9.col-12 { flex: 0 0 86% !important; max-width: 86% !important; }
+
+/* 2. TABLA: EMPUJAR EL TEXTO HACIA ABAJO */
+.table td, .table th { 
+    /* Aumentamos el padding de ARRIBA para que el texto baje */
+    padding-top: 18px !important; 
+    padding-bottom: 10px !important; 
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+    
+    font-size: 13.5px !important; 
+    vertical-align: top !important; /* Cambiamos a TOP para que el padding mande */
+    border-bottom: 1px solid #eee !important;
+}
+
+/* 3. ALINEACIÓN DE TEXTO (CORREGIDO) */
+.field-empleado { text-align: left !important; }
+.field-ver_pdf { text-align: center !important; } /* Solo el botón centrado */
+
+/* Pasamos todas las demás columnas a la izquierda y agregamos Depreciaciones */
+.field-dias_trabajados,
+.field-salario_mensual_base, .field-salario_quincenal_estatico, 
+.field-ingreso_bruto_dias, .field-depreciacion_y_extras, .field-inss_laboral, .field-ir_retenido, 
+.field-otras_deducciones, .field-neto_a_recibir { 
+    text-align: left !important; 
+}
+
+/* Forzamos a que los encabezados (títulos) también se vayan a la izquierda */
+#pagonomina_set-group .tabular th { text-align: left !important; }
+#pagonomina_set-group .tabular th.column-ver_pdf { text-align: center !important; }
+
+/* 4. AJUSTE DE LOS OBJETOS (CUADROS Y BOTONES) */
+/* Les quitamos cualquier margen para que el padding de la celda los trate igual */
+input[name$="dias_trabajados"] { 
+    width: 55px !important; 
+    height: 26px !important;
+    text-align: center !important; /* Cuadro numérico a la izquierda */
+    display: inline-block !important;
+    margin: 0 !important;
+    border: 1px solid #ced4da !important;
+    border-radius: 4px !important;
+}
+
+.field-ver_pdf a.button {
+    background-color: #17a2b8 !important;
+    color: white !important;
+    padding: 4px 10px !important;
+    border-radius: 4px !important;
+    font-size: 11.5px !important;
+    font-weight: bold !important;
+    text-decoration: none !important;
+    display: inline-block !important;
+    margin: 0 !important;
+}
+
+/* Estilo para la fila de total que inyectaremos */
+.total-row {
+    background-color: #f8f9fa !important;
+    font-weight: bold;
+    color: #28a745; /* Color verde para resaltar el total */
+    border-top: 2px solid #dee2e6;
+}
+.total-label { text-align: right; padding-right: 20px; }
+
+#fila-total-acsa td {
+    border-bottom: 3px double #dee2e6 !important;
+    vertical-align: middle !important;
+}
+
+/* Dejamos tu fondo verde suave original para la celda del monto */
+#fila-total-acsa .field-neto_a_recibir {
+    background-color: #e9f7ef !important; 
+}
