@@ -1,2 +1,8 @@
+# Ignorar todo el JS y CSS del proyecto para las estadísticas
+*.js linguist-vendored
+*.css linguist-vendored
+*.html linguist-vendored
+
+# Por si acaso, también las carpetas
 staticfiles/** linguist-vendored
 static/** linguist-vendored
